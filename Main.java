@@ -1,24 +1,40 @@
 public class Main {
 
+    public static void performService(Serviceable item) {
+        item.service();
+    }
+
     public static void main(String[] args) {
 
-        System.out.println("===== Polymorphism to Abstraction =====");
+        System.out.println("===== Interface Polymorphism =====");
 
-        Vehicle[] vehicles = {
-            new Car("Toyota", "Vios", 2020, 4),
-            new Motorcycle("Yamaha", "Mio i125", 2022, "Automatic"),
-            new Truck("Isuzu", "Giga", 2023, 10)
+        Car car = new Car("Toyota", "Vios", 2020, 4);
+        Motorcycle motorcycle = new Motorcycle("Yamaha", "Mio i125", 2022, "Automatic");
+        Truck truck = new Truck("Isuzu", "Giga", 2023, 10);
+        Printer printer = new Printer();
+
+        Serviceable[] serviceItems = {
+            car,
+            motorcycle,
+            truck,
+            printer
         };
 
-        for (Vehicle currentVehicle : vehicles) {
+        for (Serviceable item : serviceItems) {
+            performService(item);
+        }
 
-            currentVehicle.displayInfo();
+        System.out.println("\n===== Vehicle Polymorphism =====");
 
-            currentVehicle.moveForward();
-            currentVehicle.moveBackward();
-            currentVehicle.moveLeft();
-            currentVehicle.moveRight();
+        Vehicle[] vehicles = {
+            car,
+            motorcycle,
+            truck
+        };
 
+        for (Vehicle vehicle : vehicles) {
+            vehicle.displayInfo();
+            vehicle.move();
             System.out.println();
         }
     }
